@@ -102,9 +102,9 @@ import"./style-hN6PAJtf.js";var e={intro:{title:`Multi-Level Caching`,category:`
           <div class="card-title"><i class="fas fa-code"></i> Where to write the code?</div>
           <p><strong>Location:</strong> Your HTML <code>&lt;head&gt;</code>.</p>
           <p>While the browser manages RAM, you can <strong>Hint</strong> it using Preload. This forces the asset into Memory Cache as the very first priority.</p>
-          <pre><code>&lt;!-- In index.html --&gt;
-&lt;link rel="preload" href="/hero.webp" as="image"&gt;
-&lt;link rel="preload" href="/critical.js" as="script"&gt;</code></pre>
+          &lt;pre&gt;&lt;code&gt;&lt;!-- In index.html --&gt;
+&lt;link rel="preload" href="hero.webp" as="image"&gt;
+&lt;link rel="preload" href="critical.js" as="script"&gt;&lt;/code&gt;&lt;/pre&gt;
           <div class="code-explanation">
             <strong>Key Logic:</strong> This "warm-up" ensures that when the browser actualy needs the file 2 seconds later, it's already sitting in RAM (L1) with 0ms latency.
           </div>
@@ -329,7 +329,7 @@ self.addEventListener('fetch', (event) => {
 
 // In main.js (Registration)
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
+  navigator.serviceWorker.register('sw.js');
 }</code></pre>
           <div class="code-explanation">
             <strong>Key Logic:</strong> The <code>fetch</code> listener acts as a "Man-in-the-Middle" for network requests. It checks the programmable <code>Cache API</code> first; if the asset is there, it serves it without hit the network at all. This works even when the user is completely offline.
@@ -588,7 +588,7 @@ Clear-Site-Data: "cache", "cookies", "storage"</code></pre>
         </div>
 
         <div style="text-align: center; margin-top: 2rem;">
-          <a href="/shop/index.html" target="_blank" class="btn btn-primary btn-large" style="padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">
+          <a href="shop/index.html" target="_blank" class="btn btn-primary btn-large" style="padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">
             <i class="fas fa-external-link-alt"></i> Launch Multipage Demo Shop
           </a>
           <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-secondary);">Starts in a new tab for true BFCache testing.</p>
@@ -668,4 +668,4 @@ Clear-Site-Data: "cache", "cookies", "storage"</code></pre>
             <span class="slide-category">${e[n].category}</span>
             <h2>${e[n].title}</h2>
             ${e[n].content}
-        `,t.appendChild(r)}),document.body.appendChild(t),window.print(),setTimeout(()=>{document.body.removeChild(t)},1e3)});function u(e,t=`info`){let n=document.querySelector(`#lab-console`);if(!n)return;let r=document.createElement(`div`);r.classList.add(`console-line`),r.innerHTML=`<span class="tag tag-${t}">${t.toUpperCase()}</span> ${e}`,n.prepend(r)}function d(){let e=document.querySelector(`#lab-sw-reg`),t=document.querySelector(`#lab-sw-unreg`),n=document.querySelector(`#lab-fetch-hit`),r=document.querySelector(`#lab-fetch-miss`),i=document.querySelector(`#lab-idb-write`),a=document.querySelector(`#lab-idb-clear`);e?.addEventListener(`click`,async()=>{if(`serviceWorker`in navigator)try{await navigator.serviceWorker.register(`/sw.js`),u(`Service Worker Registered Successfully!`,`success`)}catch(e){u(`Failed to register SW: `+e.message,`warn`)}}),t?.addEventListener(`click`,async()=>{let e=await navigator.serviceWorker.getRegistrations();for(let t of e)await t.unregister();u(`Service Worker Unregistered.`,`warn`)}),n?.addEventListener(`click`,async()=>{let e=performance.now();await fetch(`/style.css`+(window.location.hostname===`localhost`?``:`?v=cached`)),u(`Fetched style.css in ${(performance.now()-e).toFixed(2)}ms (Likely Browser Cache Hit)`,`success`)}),r?.addEventListener(`click`,async()=>{let e=performance.now();await fetch(`/style.css?t=`+Date.now()),u(`Fetched style.css with Cache-Busting in ${(performance.now()-e).toFixed(2)}ms (Cache Miss)`,`info`)}),i?.addEventListener(`click`,()=>{localStorage.setItem(`cache-lab-demo`,JSON.stringify({timestamp:Date.now(),data:`Sample Data`})),u(`Wrote Sample Data to LocalStorage Object Cache.`,`success`)}),a?.addEventListener(`click`,()=>{localStorage.clear(),u(`Storage Cleared.`,`warn`)})}l(`intro`);
+        `,t.appendChild(r)}),document.body.appendChild(t),window.print(),setTimeout(()=>{document.body.removeChild(t)},1e3)});function u(e,t=`info`){let n=document.querySelector(`#lab-console`);if(!n)return;let r=document.createElement(`div`);r.classList.add(`console-line`),r.innerHTML=`<span class="tag tag-${t}">${t.toUpperCase()}</span> ${e}`,n.prepend(r)}function d(){let e=document.querySelector(`#lab-sw-reg`),t=document.querySelector(`#lab-sw-unreg`),n=document.querySelector(`#lab-fetch-hit`),r=document.querySelector(`#lab-fetch-miss`),i=document.querySelector(`#lab-idb-write`),a=document.querySelector(`#lab-idb-clear`);e?.addEventListener(`click`,async()=>{if(`serviceWorker`in navigator)try{await navigator.serviceWorker.register(`sw.js`),u(`Service Worker Registered Successfully!`,`success`)}catch(e){u(`Failed to register SW: `+e.message,`warn`)}}),t?.addEventListener(`click`,async()=>{let e=await navigator.serviceWorker.getRegistrations();for(let t of e)await t.unregister();u(`Service Worker Unregistered.`,`warn`)}),n?.addEventListener(`click`,async()=>{let e=performance.now();await fetch(`style.css`+(window.location.hostname===`localhost`?``:`?v=cached`)),u(`Fetched style.css in ${(performance.now()-e).toFixed(2)}ms (Likely Browser Cache Hit)`,`success`)}),r?.addEventListener(`click`,async()=>{let e=performance.now();await fetch(`style.css?t=`+Date.now()),u(`Fetched style.css with Cache-Busting in ${(performance.now()-e).toFixed(2)}ms (Cache Miss)`,`info`)}),i?.addEventListener(`click`,()=>{localStorage.setItem(`cache-lab-demo`,JSON.stringify({timestamp:Date.now(),data:`Sample Data`})),u(`Wrote Sample Data to LocalStorage Object Cache.`,`success`)}),a?.addEventListener(`click`,()=>{localStorage.clear(),u(`Storage Cleared.`,`warn`)})}l(`intro`);

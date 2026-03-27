@@ -4,7 +4,7 @@ document.getElementById(`debug-overlay`);var e=document.getElementById(`bfcache-
             <div class="product-info">
                 <h3>${e.name}</h3>
                 <p>${e.price}</p>
-                <a href="/shop/product.html?id=${e.id}" class="btn btn-outline btn-small">View Details</a>
+                <a href="./product.html?id=${e.id}" class="btn btn-outline btn-small">View Details</a>
             </div>
         </div>
     `).join(``));var l=document.getElementById(`product-showcase-container`);if(l){let e=new URLSearchParams(window.location.search),t=parseInt(e.get(`id`))||1,n=s.find(e=>e.id===t)||s[0];document.title=`${n.name} | EcoStore Pro`,l.innerHTML=`
@@ -42,7 +42,7 @@ document.getElementById(`debug-overlay`);var e=document.getElementById(`bfcache-
                 <p class="log-placeholder">Click a tool to start testing...</p>
             </div>
         </div>
-    `;let t=document.querySelector(`.shop-container`);t&&t.prepend(e),document.getElementById(`test-http-cache`)?.addEventListener(`click`,async()=>{let e=document.getElementById(`lab-log`);e.innerHTML=`<p class="entry-info">Fetching simulated data...</p>`;let t=performance.now();await fetch(`/style.css`+(window.location.hostname===`localhost`?``:`?v=demo`));let n=(performance.now()-t).toFixed(2);e.innerHTML=`
+    `;let t=document.querySelector(`.shop-container`);t&&t.prepend(e),document.getElementById(`test-http-cache`)?.addEventListener(`click`,async()=>{let e=document.getElementById(`lab-log`);e.innerHTML=`<p class="entry-info">Fetching simulated data...</p>`;let t=performance.now();await fetch(`../style.css`+(window.location.hostname===`localhost`?``:`?v=demo`));let n=(performance.now()-t).toFixed(2);e.innerHTML=`
             <p class="entry-success"><i class="fas fa-check-circle"></i> Load Time: ${n}ms</p>
             <p class="entry-tip">${n<5?`Status: 200 (from disk cache)`:`Status: 200 (from network)`}</p>
         `}),document.getElementById(`toggle-sw-offline`)?.addEventListener(`click`,()=>{let e=document.getElementById(`lab-log`),t=localStorage.getItem(`sw-offline-sim`)===`true`;localStorage.setItem(`sw-offline-sim`,!t),e.innerHTML=`
