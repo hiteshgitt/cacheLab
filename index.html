@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layered Cache Mechanism | Multi-Level Guide</title>
+    <meta name="description" content="A comprehensive guide to modern web caching: Browser, Service Worker, BFCache, Object Cache, and more.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "source": "list",
+          "urls": ["/index.html"],
+          "eagerness": "moderate"
+        }
+      ]
+    }
+    </script>
+  <script type="module" crossorigin src="/cacheLab/assets/main-GjpQy9Aw.js"></script>
+  <link rel="modulepreload" crossorigin href="/cacheLab/assets/style-hN6PAJtf.js">
+  <link rel="stylesheet" crossorigin href="/cacheLab/assets/style-DPu9-lgw.css">
+</head>
+<body>
+    <aside>
+        <div class="logo">
+            <i class="fas fa-layer-group"></i>
+            <span>CacheLab</span>
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-label">Presentation</span>
+            <button class="nav-item active" data-view="intro">
+                <i class="fas fa-home"></i> Introduction
+            </button>
+            <button class="nav-item" data-view="memory">
+                <i class="fas fa-microchip"></i> Memory Cache
+            </button>
+            <button class="nav-item" data-view="browser">
+                <i class="fas fa-globe"></i> Browser Cache
+            </button>
+            <button class="nav-item" data-view="bfcache">
+                <i class="fas fa-history"></i> BFCache
+            </button>
+            <button class="nav-item" data-view="sw">
+                <i class="fas fa-microchip"></i> Service Worker
+            </button>
+            <button class="nav-item" data-view="object">
+                <i class="fas fa-database"></i> Object Cache
+            </button>
+            <button class="nav-item" data-view="cdn">
+                <i class="fas fa-globe"></i>  CDN Cache
+            </button>
+            <button class="nav-item" data-view="server">
+                <i class="fas fa-server"></i> Server Cache
+            </button>
+            <button class="nav-item" data-view="invalidation">
+                <i class="fas fa-broom"></i> Invalidation
+            </button>
+            <button class="nav-item" data-view="dummy">
+                <i class="fas fa-store"></i> Dummy Shop
+            </button>
+            <!-- <button class="nav-item" data-view="faq">
+                <i class="fas fa-question-circle"></i> Expert FAQ
+            </button> -->
+        </div>
+
+        <div class="nav-group">
+            <span class="nav-label">Tools</span>
+            <button class="nav-item" data-view="lab" id="lab-toggle">
+                <i class="fas fa-flask"></i> Interactive Lab
+            </button>
+        </div>
+
+        <div style="margin-top: auto; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 12px; font-size: 0.8rem; color: var(--text-secondary);">
+            <i class="fas fa-info-circle"></i> Use the arrows to navigate or click the sidebar.
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div class="header-title">
+                <h1 id="current-title">Introduction to Layered Caching</h1>
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" id="btn-print">
+                    <i class="fas fa-file-pdf"></i> Download PPT
+                </button>
+                <button class="btn btn-primary" id="btn-next">
+                    Next Layer <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </header>
+
+        <section id="content-viewer">
+            <!-- Content will be injected here via main.js -->
+        </section>
+    </main>
+
+</body>
+</html>
