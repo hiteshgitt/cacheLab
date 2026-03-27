@@ -123,9 +123,9 @@ export const slides = {
           <div class="card-title"><i class="fas fa-code"></i> Where to write the code?</div>
           <p><strong>Location:</strong> Your HTML <code>&lt;head&gt;</code>.</p>
           <p>While the browser manages RAM, you can <strong>Hint</strong> it using Preload. This forces the asset into Memory Cache as the very first priority.</p>
-          <pre><code>&lt;!-- In index.html --&gt;
-&lt;link rel="preload" href="/hero.webp" as="image"&gt;
-&lt;link rel="preload" href="/critical.js" as="script"&gt;</code></pre>
+          &lt;pre&gt;&lt;code&gt;&lt;!-- In index.html --&gt;
+&lt;link rel="preload" href="hero.webp" as="image"&gt;
+&lt;link rel="preload" href="critical.js" as="script"&gt;&lt;/code&gt;&lt;/pre&gt;
           <div class="code-explanation">
             <strong>Key Logic:</strong> This "warm-up" ensures that when the browser actualy needs the file 2 seconds later, it's already sitting in RAM (L1) with 0ms latency.
           </div>
@@ -404,7 +404,7 @@ self.addEventListener('fetch', (event) => {
 
 // In main.js (Registration)
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
+  navigator.serviceWorker.register('sw.js');
 }</code></pre>
           <div class="code-explanation">
             <strong>Key Logic:</strong> The <code>fetch</code> listener acts as a "Man-in-the-Middle" for network requests. It checks the programmable <code>Cache API</code> first; if the asset is there, it serves it without hit the network at all. This works even when the user is completely offline.
@@ -748,7 +748,7 @@ Clear-Site-Data: "cache", "cookies", "storage"</code></pre>
         </div>
 
         <div style="text-align: center; margin-top: 2rem;">
-          <a href="/shop/index.html" target="_blank" class="btn btn-primary btn-large" style="padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">
+          <a href="shop/index.html" target="_blank" class="btn btn-primary btn-large" style="padding: 1rem 2rem; font-size: 1.1rem; text-decoration: none;">
             <i class="fas fa-external-link-alt"></i> Launch Multipage Demo Shop
           </a>
           <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-secondary);">Starts in a new tab for true BFCache testing.</p>
