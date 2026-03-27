@@ -67,7 +67,7 @@ if (grid) {
             <div class="product-info">
                 <h3>${p.name}</h3>
                 <p>${p.price}</p>
-                <a href="/shop/product.html?id=${p.id}" class="btn btn-outline btn-small">View Details</a>
+                <a href="./product.html?id=${p.id}" class="btn btn-outline btn-small">View Details</a>
             </div>
         </div>
     `).join('');
@@ -165,7 +165,7 @@ function injectLabDashboard() {
         
         const start = performance.now();
         // Vite serves this asset. We'll fetch it to show cache hits.
-        await fetch('/style.css' + (window.location.hostname === 'localhost' ? '' : '?v=demo'));
+        await fetch('../style.css' + (window.location.hostname === 'localhost' ? '' : '?v=demo'));
         const end = performance.now();
         const duration = (end - start).toFixed(2);
         

@@ -175,7 +175,7 @@ function initLab() {
     btnRegSw?.addEventListener('click', async () => {
         if ('serviceWorker' in navigator) {
             try {
-                await navigator.serviceWorker.register('/sw.js');
+                await navigator.serviceWorker.register('sw.js');
                 logToConsole('Service Worker Registered Successfully!', 'success');
             } catch (e) {
                 logToConsole('Failed to register SW: ' + e.message, 'warn');
@@ -192,14 +192,14 @@ function initLab() {
     btnFetchHit?.addEventListener('click', async () => {
         const start = performance.now();
         // Vite handles assets. We'll fetch a local resource multiple times.
-        await fetch('/style.css' + (window.location.hostname === 'localhost' ? '' : '?v=cached'));
+        await fetch('style.css' + (window.location.hostname === 'localhost' ? '' : '?v=cached'));
         const end = performance.now();
         logToConsole(`Fetched style.css in ${(end-start).toFixed(2)}ms (Likely Browser Cache Hit)`, 'success');
     });
 
     btnFetchMiss?.addEventListener('click', async () => {
         const start = performance.now();
-        await fetch('/style.css?t=' + Date.now());
+        await fetch('style.css?t=' + Date.now());
         const end = performance.now();
         logToConsole(`Fetched style.css with Cache-Busting in ${(end-start).toFixed(2)}ms (Cache Miss)`, 'info');
     });
